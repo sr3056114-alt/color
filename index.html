@@ -1,0 +1,453 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/>
+<title>Big Mumbai — Color Trading</title>
+<style>
+  :root{
+    --bg:#f6f7fb; --card:#fff; --muted:#98a3b2;
+    --brown:#c28f64; --brown-dark:#b07e50; --accent:#f6f1ec;
+    --green:#1fb25a; --violet:#c77aff; --red:#ff6960;
+    --big-orange:#ffb86b; --small-blue:#76b7ff;
+    --chip-size:68px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;font-family:Inter,system-ui,-apple-system,'Segoe UI',Roboto,Arial}
+  html,body{height:100%;background:linear-gradient(180deg,#fbfbfe,var(--bg));color:#12202a}
+  .wrap{max-width:420px;margin:0 auto;padding:12px 12px 40px}
+  /* header / wallet */
+    .topbarkk
+  .top-row{display:flex;align-items:center;justify-content:space-between}
+  .brand{display:flex;gap:10px;align-items:center}
+  .logo{width:110px;height:36px;border-radius:8px;background:linear-gradient(180deg,#f4dec0,#e6c08a);display:flex;align-items:center;justify-content:center;font-weight:800;color:#fff}
+  .wallet{background:rgba(255,255,255,0.12);margin-top:10px;padding:10px;border-radius:12px;display:flex;justify-content:space-between;align-items:center}
+  .balance{font-weight:800;font-size:18px}
+  .wallet-actions{display:flex;gap:8px}
+  .btn{padding:10px 14px;border-radius:28px;border:0;cursor:pointer;font-weight:700}
+  .btn-withdraw{background:#ff6b6b;color:#fff}
+  .btn-deposit{background:#18b86b;color:#fff}
+  .floating-support{position:absolute;right:12px;top:62px;width:64px;height:64px;border-radius:50%;background:radial-gradient(circle at 30% 30%, #fff8ef, #e8cba3);display:flex;align-items:center;justify-content:center;box-shadow:0 6px 18px rgba(0,0,0,0.12)}
+  /* modes */
+  .modes{display:flex;gap:10px;margin-top:12px}
+  .mode{background:var(--card);flex:1;padding:10px;border-radius:12px;text-align:center;box-shadow:0 8px 20px rgba(2,6,23,0.04)}
+  .mode.active{background:linear-gradient(180deg,#fff6ee,#faefe0);font-weight:800;color:var(--brown)}
+  /* ticket */
+  .ticket{display:flex;justify-content:space-between;align-items:center;background:linear-gradient(180deg,#fff,#fff);padding:12px;border-radius:14px;margin-top:12px;box-shadow:0 6px 20px rgba(2,6,23,0.04)}
+  .ticket-left{flex:1}
+  .how{background:rgba(0,0,0,0.03);display:inline-block;padding:6px 10px;border-radius:10px;font-weight:700;color:#555}
+  .mini-balls{display:flex;gap:8px;margin-top:10px}
+  .mini{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;color:#fff;font-size:13px;box-shadow:inset 0 -6px rgba(0,0,0,0.08)}
+  .ticket-right{text-align:center;min-width:120px}
+  .timer{display:flex;align-items:center;gap:6px;justify-content:center;background:linear-gradient(180deg,#fff,#fff);padding:8px;border-radius:8px}
+  .tdig{background:#fff;padding:8px 10px;border-radius:8px;border:1px solid rgba(0,0,0,0.06);font-weight:900;min-width:26px;text-align:center}
+  .period-code{margin-top:8px;font-size:12px;color:#444}
+  /* color tabs */
+  .color-tabs{display:flex;gap:10px;margin-top:12px}
+  .color-tab{flex:1;padding:12px;border-radius:10px;text-align:center;font-weight:800;color:#fff;cursor:pointer}
+  .color-tab.green{background:linear-gradient(90deg,#10b981,#16a34a)}
+  .color-tab.violet{background:linear-gradient(90deg,#d9a6ff,#c77aff)}
+  .color-tab.red{background:linear-gradient(90deg,#ff8b80,#ff6b6b)}
+  .color-tab.selected{box-shadow:0 6px 18px rgba(2,6,23,0.08)}
+  /* numbers grid */
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  /* container layout */
+.numbers-wrap{
+  display: grid;
+  grid-template-columns: repeat(5, 82px); /* 5 columns to match your image */
+  gap: 14px 18px;
+  justify-content: center;
+  align-items: center;
+  padding: 18px;
+  background: rgba(246,248,255,0.6); /* subtle panel behind */
+  border-radius: 58px;
+}
+
+/* base style for chips */
+.numbers-wrap button{
+  width: 82px;
+  height: 82px;
+  border-radius: 50%;
+  border: none;
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 28px;
+  line-height: 1;
+  display: inline-grid;
+  place-items: center;
+  position: relative;
+  box-shadow:
+    0 10px 18px rgba(17,24,39,0.08),    /* soft outer shadow */
+    inset 0 6px 14px rgba(255,255,255,0.35); /* inner gloss */
+  transition: transform .12s ease, box-shadow .12s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* slight press effect */
+.numbers-wrap button:active{
+  transform: translateY(2px) scale(.995);
+  box-shadow:
+    0 6px 10px rgba(17,24,39,0.06),
+    inset 0 4px 10px rgba(255,255,255,0.24);
+}
+
+/* create outer ring accents (top-left and bottom-right highlights) */
+.numbers-wrap button::before,
+.numbers-wrap button::after{
+  content: "";
+  position: absolute;
+  border-radius: 50;
+  pointer-events: none;
+}
+.numbers-wrap button::before{
+  width: 74%;
+  height: 74%;
+  top: 12%;
+  left: 12%;
+  background: radial-gradient(circle at 35% 28%, rgba(255,255,255,0.85) 0%, rgba(255,255,255,0.25) 18%, rgba(255,255,255,0) 38%);
+  mix-blend-mode: overlay;
+}
+.numbers-wrap button::after{
+  width: 96%;
+  height: 96%;
+  top: 2%;
+  left: 2%;
+  border-radius: 50%;
+  box-shadow: inset -8px -8px 0 rgba(255,255,255,0.06), inset 8px 8px 18px rgba(0,0,0,0.06);
+  content: "";
+}
+
+/* text color (white or dark) — override per chip below */
+.numbers-wrap button span,
+.numbers-wrap button{
+  color: #fff;
+  mix-blend-mode: normal;
+}
+
+/* Color mapping to match the image sequence:
+   (1) 0 violet, (2) 1 green, (3) 2 red, (4) 3 green, (5) 4 red,
+   (6) 5 violet, (7) 6 red, (8) 7 green, (9) 8 red, (10) 9 green
+   nth-child uses 1-based index so nth-child(1) is your first button (0)
+*/
+
+/* Violet chips (soft purple + darker rim) */
+.numbers-wrap button:nth-child(1),
+.numbers-wrap button:nth-child(6){
+  background:
+    radial-gradient(circle at 50% 42%, #f5ecff 28%, rgba(255,255,255,0) 30%),
+    linear-gradient(160deg, #c59bff 10%, #9b6ef5 55%, #8a4ddf 100%);
+  color: #7b2fe8;
+  box-shadow:
+    0 10px 16px rgba(138,77,223,0.18),
+    inset 0 6px 12px rgba(255,255,255,0.25);
+}
+
+/* Green chips (mint/emerald style) */
+.numbers-wrap button:nth-child(2),
+.numbers-wrap button:nth-child(4),
+.numbers-wrap button:nth-child(8),
+.numbers-wrap button:nth-child(10){
+  background:
+    radial-gradient(circle at 50% 44%, #f0fff6 28%, rgba(255,255,255,0) 30%),
+    linear-gradient(160deg, #3fd07a 6%, #1ea86a 55%, #0f8f5a 100%);
+  color: #044d2f;
+  box-shadow:
+    0 10px 16px rgba(0,0,0,0.08),
+    inset 0 6px 12px rgba(255,255,255,0.22);
+}
+
+/* Red chips (coral / tomato) */
+.numbers-wrap button:nth-child(3),
+.numbers-wrap button:nth-child(5),
+.numbers-wrap button:nth-child(7),
+.numbers-wrap button:nth-child(9){
+  background:
+    radial-gradient(circle at 50% 44%, #fff6f6 28%, rgba(255,255,255,0) 30%),
+    linear-gradient(160deg, #ff7b7b 6%, #ff4b4b 55%, #e63b3b 100%);
+  color: #b21f1f;
+  box-shadow:
+    0 10px 16px rgba(230,59,59,0.16),
+    inset 0 6px 12px rgba(255,255,255,0.2);
+}
+
+/* center number styling: use bolder font and slight outline */
+.numbers-wrap button{
+  text-shadow: 0 1px 0 rgba(255,255,255,0.45), 0 -1px 0 rgba(0,0,0,0.06);
+}
+
+/* responsive: shrink on small screens */
+@media (max-width:420px){
+  .numbers-wrap{
+    grid-template-columns: repeat(5, 58px);
+    gap: 10px;
+    padding: 12px;
+  }
+  .numbers-wrap button{
+    width: 58px;
+    height: 58px;
+    font-size: 20px;
+  }
+}
+
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  .numbers-wrap{background:#fff;padding:14px;border-radius:14px;margin-top:12px;box-shadow:0 8px 26px rgba(12,8,6,0.04)}
+  .numbers-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;justify-items:center;padding:8px}
+  .chip{
+    width:var(--chip-size);height:var(--chip-size);border-radius:50%;position:relative;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:26px;color:#fff;cursor:pointer;
+    box-shadow:0 10px 22px rgba(2,6,23,0.12), inset 0 -10px rgba(0,0,0,0.08);
+    transition:transform .12s ease,box-shadow .12s ease;
+  }
+  .chip:active{transform:translateY(2px)}
+  .chip.selected{transform:translateY(-6px);box-shadow:0 14px 28px rgba(2,6,23,0.16)}
+  .chip .overlay{position:absolute;left:0;top:0;width:50%;height:100%;border-radius:50% 0 0 50%;opacity:0.55}
+  .chip .shine{position:absolute;top:6px;left:6px;right:6px;height:18px;border-radius:8px;background:radial-gradient(circle at 30% 30%, rgba(255,255,255,0.95), rgba(255,255,255,0.25));opacity:0.95}
+  .chip.green{background:radial-gradient(circle at 30% 25%, #ecfff3, #9ff0c4 30%, #2bb673 60%)}
+  .chip.violet{background:radial-gradient(circle at 30% 25%, #faf2ff, #eec4ff 30%, #b97bff 60%)}
+  .chip.red{background:radial-gradient(circle at 30% 25%, #fff0f0, #ffb8b8 30%, #ff6b6b 60%)}
+  .chip .num{position:relative;z-index:2}
+  /* controls row */
+  .controls-row{display:flex;gap:5px;flex-wrap:wrap;margin-top:12px}
+  .chip-btn{padding:10px 12px;border-radius:12px;border:1px solid rgba(0,0,0,0.06);background:#fff;font-weight:800;cursor:pointer}
+  .chip-btn.random{border-color:rgba(255,80,80,0.12);color:#ff6b6b}
+  .chip-btn.x1{background:linear-gradient(180deg,#10b981,#0ea56f);color:#fff}
+  /* BIG/SMALL capsule EXACT */
+  
+  
+  
+  
+  
+  
+  
+  
+  .bs-capsule {
+  width: 300px; 
+  height: 50px;
+  /* adjust width as needed */
+  margin: 20px auto;
+  background: #f5f5f5;       /* light background behind capsule */
+  padding: 5px;
+  border-radius: 40px;
+  display: flex;
+  justify-content: center;
+}
+
+.bs-inner {
+  display: flex;
+  width: 100%;
+  border-radius: 40px;
+  overflow: hidden;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+}
+
+.bs-left,
+.bs-right {
+  flex: 1;
+  text-align: center;
+  padding: 10px 0;
+  font-size: 16px;
+  font-weight: 500;
+  color: #fff;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+/* Colors for both sides */
+.bs-left {
+  background: #fca94d; /* orange */
+}
+
+.bs-right {
+  background: #6da7f7; /* blue */
+}
+
+/* Active/Inactive states (optional) */
+.inactive {
+  opacity: 0.8;
+}
+
+.active {
+  opacity: 1;
+  transform: scale(1.03);
+}
+
+  
+  
+  
+  
+  
+  /*
+  
+  .bs-capsule{margin-top:12px;background:white;padding:6px;border-radius:40px;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 16px rgba(2,6,23,0.04)}
+  .bs-inner{width:100%;display:flex;border-radius:36px;overflow:hidden;}
+  .bs-left{flex:1;padding:14px;text-align:center;font-weight:800;background:linear-gradient(90deg,var(--big-orange),#ffb36a);color:#fff;cursor:pointer}
+  .bs-right{flex:1;padding:14px;text-align:center;font-weight:800;background:linear-gradient(90deg,#79b9ff,var(--small-blue));color:#fff;cursor:pointer}
+  .bs-left.inactive{background:#fff;color:#666;font-weight:700}
+  .bs-right.inactive{background:#fff;color:#666;font-weight:700}
+  /* betting row */
+  /* tabs & history */
+  .tabs{display:flex;gap:8px;margin-top:14px}
+  .tab{flex:1;padding:10px;border-radius:10px;text-align:center;background:linear-gradient(180deg,#f8efe6,#f4e9de);font-weight:800;color:var(--brown)}
+  .history{background:#fff;border-radius:12px;padding:10px;margin-top:10px;box-shadow:0 8px 24px rgba(2,6,23,0.04); height: 500px;}
+  .history-head{display:grid;grid-template-columns:1fr 80px 80px 60px;gap:8px;padding:10px;border-radius:10px;background:linear-gradient(180deg,var(--brown),#d2a97d);color:#fff;font-weight:800}
+  .history-item{display:grid;grid-template-columns:1fr 80px 80px 60px;gap:8px;padding:12px;border-bottom:1px solid rgba(0,0,0,0.03);align-items:center}
+  .history-item .num{font-weight:900;font-size:20px}
+  .dot{width:12px;height:12px;border-radius:50%;display:inline-block;margin-left:8px}
+  .dot.green{background:var(--green)} .dot.violet{background:var(--violet)} .dot.red{background:var(--red)}
+  .page-controls{display:flex;gap:8px;align-items:center;justify-content:center;margin-top:12px}
+  .page-btn{padding:8px 10px;border-radius:8px;background:#fff;border:1px solid rgba(0,0,0,0.06);cursor:pointer}
+  /* responsive */
+  @media(min-width:480px){ .wrap{max-width:720px} .numbers-grid{grid-template-columns:repeat(10,auto)} }
+  /* small flourish animations */
+  .pulse { animation: pulse 1.6s infinite; }
+  @keyframes pulse { 0% { transform:scale(1);} 50% { transform:scale(1.02);} 100% { transform:scale(1);} }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <!-- header -->
+  <div class="topbar">
+    <div class="top-row">
+      <div class="brand"><div style="color:#fff;font-weight:800">‹</div><div class="logo">Big Mumbai</div></div>
+      <div style="display:flex;gap:10px;align-items:center"><div>🔔</div><div>⚙️</div></div>
+    </div>
+
+    <div class="wallet">
+      <div>
+        <div class="balance" id="balanceDisplay">₹10,000.00</div>
+        <div style="font-size:12px;color:rgba(255,255,255,0.9)">Wallet balance</div>
+      </div>
+      <div class="wallet-actions">
+        <button class="btn btn-withdraw" id="withdrawBtn">Withdraw</button>
+        <button class="btn btn-deposit" id="depositBtn">Deposit</button>
+      </div>
+    </div>
+
+    <div class="floating-support" title="Support">🙂</div>
+  </div>
+
+  <!-- modes -->
+  <div class="modes">
+    <div class="mode active">WinGo 30sec</div>
+    <div class="mode">WinGo 1 Min</div>
+    <div class="mode">WinGo 3 Min</div>
+    <div class="mode" >WinGo 5 Min</div>
+  </div>
+
+  <!-- ticket -->
+  <div class="ticket">
+    
+  
+    
+    
+    <div class="ticket-left">
+      <div class="how">How to play</div>
+      <div class="mini-balls" id="miniBallsRow"></div>
+    </div>
+    <div class="ticket-right">
+      <div style="font-size:12px;color:#444;margin-bottom:6px">Time remaining</div>
+      <div class="timer">
+        <div class="tdig" id="timerMM">00</div><div style="font-weight:900">:</div><div class="tdig" id="timerSS">30</div>
+      </div>
+      <div class="period-code" id="periodCode">20251031100050434</div>
+    </div>
+  </div>
+
+  <!-- color tabs -->
+  <div class="color-tabs">
+    
+
+    <div class="color-tab green selected" id="tabGreen">Green</div>
+    <div class="color-tab violet" id="tabViolet">Violet</div>
+    <div class="color-tab red" id="tabRed">Red</div>
+  </div>
+
+  <!-- numbers -->
+  
+
+<div class="numbers-wrap">
+    
+    <button>0</button>
+<button>1</button>
+  
+    <button>2</button>
+<button>3</button>
+  <button>4</button>
+<button>5</button>
+  
+    <button>6</button>
+<button>7</button>
+<button>8</button>
+<button>9</button>
+</div>
+
+
+
+
+    
+  
+
+    
+    
+    
+    <div class="numbers-grid" id="numbersGrid"></div>
+
+    <!-- random & multipliers -->
+    <div class="controls-row">
+      <button class="chip-btn random" id="randomBtn">Random</button>
+      <button class="chip-btn x1 pulse" id="x1Btn">X1</button>
+      <button class="chip-btn" id="x5Btn">X5</button>
+      <button class="chip-btn" id="x10Btn">X10</button>
+      <button class="chip-btn" id="x20Btn">X20</button>
+      <button class="chip-btn" id="x50Btn">X50</button>
+    
+    </div>
+
+    <!-- BIG/SMALL capsule EXACT -->
+    <div class="bs-capsule">
+      <div class="bs-inner">
+        <div class="bs-left inactive" id="bigBtn">Big</div>
+        <div class="bs-right inactive" id="smallBtn">Small</div>
+      </div>
+    </div>
+
+
+
+  <!-- tabs -->
+  <div class="tabs">
+    <div class="tab">Game history</div>
+    <div class="tab" style="background:#fff;color:#666">Chart</div>
+    <div class="tab" style="background:#fff;color:#666">Follow Strategy</div>
+  </div>
+
+  <!-- history -->
+  <div class="history">
+    <div class="history-head">
+      <div>Period</div><div>Number</div><div>Big Small</div><div>Color</div>
+    </div>
+    <div id="historyList"></div>
+    <div class="page-controls">
+      <button class="page-btn" id="prevPage">&lt;</button>
+      <div id="pageInfo">1/1</div>
+      <button class="page-btn" id="nextPage">&gt;</button>
+    </div>
+  </div>
+</div>
+
+<<script src="lottery.js">lottery.js</script>
